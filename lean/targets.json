@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b766669a4e90d7eb28635cf255de5affe1f9ed0b3d6bde31324edc1e521dbf30",
-      "source": {
-        "revision": "adeae72842c5457f885a9686acd29d4e525cb83d",
-        "path": "README.md",
-        "sha256": "a81b3845f64b41219675d5ffafcd53e207fb45322690b55bdc53d57e8e9ab0fd",
-        "authors": [
-          "Ronald L. Graham"
-        ],
-        "locator": "Graham (1971), Printed p. 36, Problem 12, final sentence on some common base.",
-        "prior_credit": "Graham posed the variable-base question in 1971. Kenta Kitamura gave a Lean proof with the square root of the golden ratio as the common base. The base-two result of Yingzhe Yu and Kani Chen also gives an affirmative answer by using the square root of two and selecting even exponents."
-      },
       "reading": {
         "en": {
           "statement": "Is there a single real base $\\gamma$ with $1<\\gamma<2$ such that the interleaving of $\\bigl(\\lfloor \\gamma^n\\alpha\\rfloor\\bigr)_{n\\ge 0}$ and $\\bigl(\\lfloor \\gamma^n\\beta\\rfloor\\bigr)_{n\\ge 0}$ is complete for every pair of parameters satisfying the assumptions? For each pair, completeness means that every sufficiently large integer $m$ can be written as\n$$\nm=\\sum_{i\\in I}\\lfloor \\gamma^i\\alpha\\rfloor+\\sum_{j\\in J}\\lfloor \\gamma^j\\beta\\rfloor\n$$\nfor some finite sets $I,J\\subseteq\\mathbb{N}$.",
@@ -35,7 +23,43 @@
           "title": "Erdős 第 354 题第二问（两个取整序列完备的共同底数）",
           "value": "该命题明确共同底数的量词顺序。一个底数要适用于每一对允许的参数，而各对参数可以有自己的完备性阈值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "严格排除底数 1 与 2，严格排除零参数及有理比；指数 0、零值首项、同值的不同位置和空选集均由现有定义处理。阈值端点包含在上尾内。",
+        "correspondence": {
+          "conclusion": "每对参数有一个整数阈值 N。每个 m ≥ N 均可由某有限位置集求和表示。N 可依赖参数对，有限位置集还可依赖 m。",
+          "correspondence": "用 I ↔ {2i | i∈I} 和 J ↔ {2j+1 | j∈J} 互相转换，将冻结文字的双和化为 Lean 的单个 Finset.sum。公开声明中的 Ioo 和整数 atTop 分别展开为严格界与 N ≤ m 的上尾。",
+          "definitions": "Graham 1971 年第 24 页及 Erdős–Graham 1980 年第 53 至 54 页定义 P(S) 为零一系数的有限支持和集，并以包含所有充分大的整数定义完备。交错位置 2n 与 2n+1 分别对应两列的指数 n。",
+          "hypotheses": "底数 γ 属于实数开区间 (1,2)。任意 α、β 取实数，并有 α>0、β>0、α/β 无理。两列指数均为含零自然数，取整应用于实数乘积。",
+          "reviewer": "site-review-CBRGNU77B2D5yD0nrLI-u5RHGIy1gZDoSm2ECAOJesw",
+          "scope": "统一 γ 是固定公开声明 Erdos354.erdos_354.parts.ii 的范围。1971 年的 some 和 1980 年的底数替换问句支持存在性读法，自然语言未显式排定参数与底数的先后。固定形式化提供了这一点。",
+          "source_statement": "独立核读 Graham 1971 年印本第 36 页第 12 题末句 “What if 2 is replaced by some γ, 1 < γ < 2?”。Erdős–Graham 1980 年第 58 页重述时保留同一交错序列和参数假设。冻结题面展开了固定公开 Lean 的统一见证读法。"
+        },
+        "dependencies": "目标字节中的正式依赖是 Mathlib，使用实数、无理性、自然数幂与奇偶除法、Int.floor 及 Finset.sum。1971 与 1980 来源界定原问，固定公开 Lean 给出量词，学术引用给出解答及适用范围。",
+        "domains": "γ、α、β 及乘积在实数域。指数、交错位置在含零的自然数域。整数下整、阈值、目标数与求和结果在整数域。",
+        "evidence": {
+          "audit_sha256": "8b18b0d4a03cbd893d5065d8f42eeffab14d74a1e562b096b290abdffd666443",
+          "owner_pull_request": 1,
+          "proposal_sha256": "26501f209017a28c0435af756c5b86dffc7746a40dd85c74be692c597b53cbfe"
+        },
+        "nonvacuity": "参数对 (√2,1) 满足条件，且底数区间内有 √2。每个整数阈值以上有无限多个待表示的整数。",
+        "preparer": "site-publication-adeae72842c5457f885a9686acd29d4e525cb83d",
+        "reviewer": "site-review-CBRGNU77B2D5yD0nrLI-u5RHGIy1gZDoSm2ECAOJesw",
+        "source_sha256": "a81b3845f64b41219675d5ffafcd53e207fb45322690b55bdc53d57e8e9ab0fd",
+        "target_digest": "b766669a4e90d7eb28635cf255de5affe1f9ed0b3d6bde31324edc1e521dbf30"
+      },
+      "source": {
+        "authors": [
+          "Ronald L. Graham"
+        ],
+        "locator": "Graham (1971), Printed p. 36, Problem 12, final sentence on some common base.",
+        "path": "README.md",
+        "prior_credit": "Graham posed the variable-base question in 1971. Kenta Kitamura gave a Lean proof with the square root of the golden ratio as the common base. The base-two result of Yingzhe Yu and Kani Chen also gives an affirmative answer by using the square root of two and selecting even exponents.",
+        "revision": "adeae72842c5457f885a9686acd29d4e525cb83d",
+        "sha256": "a81b3845f64b41219675d5ffafcd53e207fb45322690b55bdc53d57e8e9ab0fd"
+      },
+      "state": "ready",
+      "target_digest": "b766669a4e90d7eb28635cf255de5affe1f9ed0b3d6bde31324edc1e521dbf30"
     }
   }
 }

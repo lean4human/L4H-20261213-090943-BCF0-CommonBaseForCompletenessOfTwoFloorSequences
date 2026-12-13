@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is there a single real base $\\gamma$ with $1<\\gamma<2$",
+      "id": "common-base",
+      "lean_fragment": "∃ γ : ℝ, 1 < γ ∧ γ < 2 ∧ (",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameters $\\alpha$ and $\\beta$ are positive real numbers, and $\\alpha/\\beta$ is irrational.",
+      "id": "admissible-parameters",
+      "lean_fragment": "∀ α β : ℝ, 0 < α → 0 < β → Irrational (α / β) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponents range over $\\mathbb{N}=\\{0,1,2,\\ldots\\}$.",
+      "id": "natural-exponents",
+      "lean_fragment": "Int.floor (γ ^ (i / 2) * α)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the interleaving of $\\bigl(\\lfloor \\gamma^n\\alpha\\rfloor\\bigr)_{n\\ge 0}$ and $\\bigl(\\lfloor \\gamma^n\\beta\\rfloor\\bigr)_{n\\ge 0}$",
+      "id": "interleaved-floor-sequences",
+      "lean_fragment": "if i % 2 = 0 then Int.floor (γ ^ (i / 2) * α)\n        else Int.floor (γ ^ (i / 2) * β)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each pair, completeness means that every sufficiently large integer $m$ can be written as",
+      "id": "integer-upper-tail",
+      "lean_fragment": "∃ N : ℤ, ∀ m : ℤ, N ≤ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nm=\\sum_{i\\in I}\\lfloor \\gamma^i\\alpha\\rfloor+\\sum_{j\\in J}\\lfloor \\gamma^j\\beta\\rfloor\n$$\nfor some finite sets $I,J\\subseteq\\mathbb{N}$.",
+      "id": "finite-index-sum",
+      "lean_fragment": "∃ F : Finset ℕ, m = Finset.sum F (fun i =>\n        if i % 2 = 0 then Int.floor (γ ^ (i / 2) * α)\n        else Int.floor (γ ^ (i / 2) * β))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each sequence position may be used at most once in a sum. Positions with equal values may be used separately.",
+      "id": "equal-values-at-distinct-positions",
+      "lean_fragment": "∃ F : Finset ℕ, m = Finset.sum F",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-adeae72842c5457f885a9686acd29d4e525cb83d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the common-base quantifier order explicitly. The threshold is allowed to depend on the parameter pair. The sum ranges over a finite set of positions, preserving distinct occurrences of any repeated value.",
+      "credit": "Ronald L. Graham posed the question in 1971. Paul Erdős and Graham restated it in 1980. Kenta Kitamura gave a Lean proof with the square root of the golden ratio as a common base. The base-two theorem of Yingzhe Yu and Kani Chen also implies the result by selecting even exponents at the square root of two.",
+      "motivation": "Ask whether one real base strictly between one and two makes the interleaving of the two floor sequences represent every sufficiently large integer for every pair of positive real parameters with irrational ratio.",
+      "statement": "Is there a single real base $\\gamma$ with $1<\\gamma<2$ such that the interleaving of $\\bigl(\\lfloor \\gamma^n\\alpha\\rfloor\\bigr)_{n\\ge 0}$ and $\\bigl(\\lfloor \\gamma^n\\beta\\rfloor\\bigr)_{n\\ge 0}$ is complete for every pair of parameters satisfying the assumptions? For each pair, completeness means that every sufficiently large integer $m$ can be written as\n$$\nm=\\sum_{i\\in I}\\lfloor \\gamma^i\\alpha\\rfloor+\\sum_{j\\in J}\\lfloor \\gamma^j\\beta\\rfloor\n$$\nfor some finite sets $I,J\\subseteq\\mathbb{N}$.",
+      "title": "Erdős Problem 354 (ii) — A common base for completeness of two floor sequences"
+    },
+    "zh": {
+      "contribution": "Lean 命题明确规定共同底数先于参数对选择，阈值可以依赖参数对，有限和按位置选取，所以同值的不同位置可分别使用。",
+      "credit": "Ronald L. Graham 于 1971 年提出第二问，Paul Erdős 与 Graham 于 1980 年重述。Kenta Kitamura 给出以黄金比例的平方根为共同底数的 Lean 证明。Yingzhe Yu 与 Kani Chen 的底数二定理也可通过在二的平方根底数下选取偶数指数推出这里的结论。",
+      "motivation": "寻找一个严格介于一和二之间的实数底数，使任何一对比值无理的正实数参数所得的两条取整序列交错后，都能通过有限位置和表示所有充分大的整数。",
+      "statement": "是否存在一个满足 $1<\\gamma<2$ 的实数底数 $\\gamma$，使得对每一对满足假设的参数，序列 $\\bigl(\\lfloor \\gamma^n\\alpha\\rfloor\\bigr)_{n\\ge 0}$ 和 $\\bigl(\\lfloor \\gamma^n\\beta\\rfloor\\bigr)_{n\\ge 0}$ 交错排列后都完备？对每一对参数，完备性是指每个充分大的整数 $m$ 都能写成\n$$\nm=\\sum_{i\\in I}\\lfloor \\gamma^i\\alpha\\rfloor+\\sum_{j\\in J}\\lfloor \\gamma^j\\beta\\rfloor\n$$\n其中 $I,J\\subseteq\\mathbb{N}$ 是有限集合。",
+      "title": "Erdős 第 354 题第二问（两个取整序列完备的共同底数）"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-090943-BCF0-CommonBaseForCompletenessOfTwoFloorSequences",
+  "review_scope": {
+    "boundary_cases": "严格排除底数 1 与 2，严格排除零参数及有理比；指数 0、零值首项、同值的不同位置和空选集均由现有定义处理。阈值端点包含在上尾内。",
+    "correspondence": {
+      "conclusion": "每对参数有一个整数阈值 N。每个 m ≥ N 均可由某有限位置集求和表示。N 可依赖参数对，有限位置集还可依赖 m。",
+      "correspondence": "用 I ↔ {2i | i∈I} 和 J ↔ {2j+1 | j∈J} 互相转换，将冻结文字的双和化为 Lean 的单个 Finset.sum。公开声明中的 Ioo 和整数 atTop 分别展开为严格界与 N ≤ m 的上尾。",
+      "definitions": "Graham 1971 年第 24 页及 Erdős–Graham 1980 年第 53 至 54 页定义 P(S) 为零一系数的有限支持和集，并以包含所有充分大的整数定义完备。交错位置 2n 与 2n+1 分别对应两列的指数 n。",
+      "hypotheses": "底数 γ 属于实数开区间 (1,2)。任意 α、β 取实数，并有 α>0、β>0、α/β 无理。两列指数均为含零自然数，取整应用于实数乘积。",
+      "reviewer": "site-review-CBRGNU77B2D5yD0nrLI-u5RHGIy1gZDoSm2ECAOJesw",
+      "scope": "统一 γ 是固定公开声明 Erdos354.erdos_354.parts.ii 的范围。1971 年的 some 和 1980 年的底数替换问句支持存在性读法，自然语言未显式排定参数与底数的先后。固定形式化提供了这一点。",
+      "source_statement": "独立核读 Graham 1971 年印本第 36 页第 12 题末句 “What if 2 is replaced by some γ, 1 < γ < 2?”。Erdős–Graham 1980 年第 58 页重述时保留同一交错序列和参数假设。冻结题面展开了固定公开 Lean 的统一见证读法。"
+    },
+    "dependencies": "目标字节中的正式依赖是 Mathlib，使用实数、无理性、自然数幂与奇偶除法、Int.floor 及 Finset.sum。1971 与 1980 来源界定原问，固定公开 Lean 给出量词，学术引用给出解答及适用范围。",
+    "domains": "γ、α、β 及乘积在实数域。指数、交错位置在含零的自然数域。整数下整、阈值、目标数与求和结果在整数域。",
+    "nonvacuity": "参数对 (√2,1) 满足条件，且底数区间内有 √2。每个整数阈值以上有无限多个待表示的整数。",
+    "preparer": "site-publication-adeae72842c5457f885a9686acd29d4e525cb83d",
+    "reviewer": "site-review-CBRGNU77B2D5yD0nrLI-u5RHGIy1gZDoSm2ECAOJesw",
+    "source_sha256": "a81b3845f64b41219675d5ffafcd53e207fb45322690b55bdc53d57e8e9ab0fd",
+    "target_digest": "b766669a4e90d7eb28635cf255de5affe1f9ed0b3d6bde31324edc1e521dbf30"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ronald L. Graham"
+    ],
+    "locator": "Graham (1971), Printed p. 36, Problem 12, final sentence on some common base.",
+    "path": "README.md",
+    "prior_credit": "Graham posed the variable-base question in 1971. Kenta Kitamura gave a Lean proof with the square root of the golden ratio as the common base. The base-two result of Yingzhe Yu and Kani Chen also gives an affirmative answer by using the square root of two and selecting even exponents.",
+    "revision": "adeae72842c5457f885a9686acd29d4e525cb83d",
+    "sha256": "a81b3845f64b41219675d5ffafcd53e207fb45322690b55bdc53d57e8e9ab0fd"
+  },
+  "source_digest": "a81b3845f64b41219675d5ffafcd53e207fb45322690b55bdc53d57e8e9ab0fd",
+  "sources": {
+    "README.md": {
+      "sha256": "a81b3845f64b41219675d5ffafcd53e207fb45322690b55bdc53d57e8e9ab0fd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ γ : ℝ, 1 < γ ∧ γ < 2 ∧ (\n  ∀ α β : ℝ, 0 < α → 0 < β → Irrational (α / β) →\n    ∃ N : ℤ, ∀ m : ℤ, N ≤ m →\n      ∃ F : Finset ℕ, m = Finset.sum F (fun i =>\n        if i % 2 = 0 then Int.floor (γ ^ (i / 2) * α)\n        else Int.floor (γ ^ (i / 2) * β)))\n)\n",
+    "state": "preparing",
+    "target_digest": "b766669a4e90d7eb28635cf255de5affe1f9ed0b3d6bde31324edc1e521dbf30"
+  },
+  "target_id": "proposition"
+}
