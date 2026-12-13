@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "两个不等式均严格。γ = 1 与 γ = 2 均不合格，原固定底数 2 的提问因此属于第 i 问。",
+      "clause": "common-base",
+      "conclusion": "一个选定的 γ 须使每一对满足假设的参数所得交错序列覆盖某个整数上尾。",
+      "definitions": "1 < γ 与 γ < 2 的合取展开了固定公开 Lean 中的 Set.Ioo (1 : ℝ) 2。",
+      "dependencies": "区间含义取自 1971 年原问及 1980 年重述，量词顺序由固定公开 Lean 明示。共同底数的存在还可由外部解答证明。",
+      "hypotheses": "底数范围直接约束存在见证。正实数条件和无理比值在随后量化的参数对层内约束完备性要求。",
+      "nonvacuity": "开区间内有 √2 等候选，参数域也含 (√2, 1)。第 i 问的定理经偶数指数嵌入给出 √2 的全称性质。",
+      "quantifiers": "最外层存在量化一个实数 γ。对所有 α、β 的量化位于其辖域内，因此同一见证适用于全部允许的参数对。",
+      "scope_and_credit": "Graham 首提底数替换问题，Erdős 与 Graham 重述。Kitamura 的肯定解答取黄金比例的平方根，覆盖整个共同底数命题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "α = 0 或 β = 0 都超出参数域。α = β 或任意正有理比值也超出参数域，即使两项各自无理。",
+      "clause": "admissible-parameters",
+      "conclusion": "对每对满足全部三个条件的参数，目标要求交错取整序列的有限位置和包含一个整数上尾。",
+      "definitions": "Irrational (α / β) 约束实数商。两项 0 < α、0 < β 分别规定严格正性，亦保证 β 作为分母非零。",
+      "dependencies": "原问和 1980 年重述均逐字写 positive reals 与 α/β irrational。固定公开 Lean 的有界量词展开为两个实数量词及正性蕴含。",
+      "hypotheses": "只需两参数为正且比值无理。允许其中一项本身是有理数，也允许两项均为无理数且商无理。",
+      "nonvacuity": "α = √2、β = 1 同时满足严格正性和商无理，证明受约束的全称参数域确有实例。",
+      "quantifiers": "任取两个实数 α、β 后，三个蕴含依次引入 α 为正、β 为正、α/β 为无理数，随后才选择该对参数的阈值。",
+      "scope_and_credit": "Yu–Chen 的底数 2 定理使用同一参数域。Kitamura 的特定见证还能省去 β 和无理比值，登记目标保留原有条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i = 0 和 i = 1 都对应指数 0 及 γ^0 = 1，所得项是 ⌊α⌋ 与 ⌊β⌋。i = 2、3 才进入指数 1。",
+      "clause": "natural-exponents",
+      "conclusion": "每个非负整数指数在每一分支恰好有一个交错位置。冻稿中两条 n ≥ 0 的序列因此与索引编码吻合。",
+      "definitions": "i / 2 是自然数整除，故 γ ^ (i / 2) 是实数底数的自然数次幂。交错位置依次重复指数 0、1、2 等。",
+      "dependencies": "该解释依赖原图显式列出的指数零项及次项，也依赖固定公开 Lean 的自然数除法与交错定义。",
+      "hypotheses": "γ 满足开区间条件，系数 α 与 β 为正。指数的定义只用自然数位置，且两个分支具有同一指数范围。",
+      "nonvacuity": "对任意 n 都可实际构造两个位置 2n、2n+1。付诸首项时，i = 0 和 i = 1 同时可用。",
+      "quantifiers": "求和指标 i 由 Finset ℕ 给定。对每个自然数 n，有 i = 2n 和 i = 2n+1 两个位置使自然数商 i / 2 等于 n。",
+      "scope_and_credit": "普通完备性保留全部指数。将底数 2 的解答迁移到 √2 时，额外选用偶数指数，这只是解答构造。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当参数小于 1 时首项允许为零。两相邻项也可以同值，交错排列仍保留两个来源及各自的索引。",
+      "clause": "interleaved-floor-sequences",
+      "conclusion": "依自然数位置读出目标函数即得原序列的交错排列，末尾的两个分支和等于所选位置对应整数的和。",
+      "definitions": "偶数位置 2n 取 ⌊γ^n α⌋，奇数位置 2n+1 取 ⌊γ^n β⌋。下整作用于实数幂乘以相应参数所得的整个数。",
+      "dependencies": "固定公开 Lean 第 34 至 41 行先对 γ^n 乘系数取整，再用 `% 2` 与 `/ 2` 交错。冻稿内联了这两个定义。",
+      "hypotheses": "两个公式共享 γ 和非负整数指数。原题参数正性保证乘积正，故下整结果非负。比值无理施加在参数层。",
+      "nonvacuity": "取 α = √2、β = 1 时，位置 0 与 1 的值均为 1。两位置同时选入可贡献 2。",
+      "quantifiers": "固定 γ 与参数对后，函数对每个选定的自然数位置 i 给出唯一整数值。奇偶测试决定使用哪一个参数。",
+      "scope_and_credit": "1971 年原图和 1980 年第 58 页按 α、β 顺序交错列项。Geneson 的偶数反例也在同一种保留位置的交错中成立。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "不等式 N ≤ m 包含 m = N。若阈值为负，可提高到 max(N, 0)，于是整数与自然数上尾表述等价。",
+      "clause": "integer-upper-tail",
+      "conclusion": "全部达到阈值的整数都须属于有限位置和集。因而仅证明任意长的有限区间或一个等差数列还不足以满足本条。",
+      "definitions": "整数上按 atTop 最终成立等价于存在整数 N 使性质对所有 m ≥ N 成立。N 可取满足性质的任一阈值。",
+      "dependencies": "Graham 1971 年印本第 24 页和 1980 年第 54 页均明确要求所有充分大的整数。固定 Lean 用整数 atTop 形式表达该条件。",
+      "hypotheses": "m 为整数且 N ≤ m。N 可随 α、β 改变，选择它时共同底数已经固定。",
+      "nonvacuity": "任意整数阈值之后都有无限多个整数，至少包括 N、N+1、N+2。选择阈值无法使表示要求空置。",
+      "quantifiers": "固定 γ 后，对每个满足条件的参数对先存在一个 N，再对每个 m ≥ N 要求可以选出表示。N 在 m 之前选取。",
+      "scope_and_credit": "这里登记普通完备性。Yu–Chen 的有限删去值后仍完备是底数 2 的加强。Geneson 的坏底数遗漏任意大的奇数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "I 或 J 均可为空。两者都空时整数和为零。相同指数可在 I 和 J 中各出现一次，因为对应位置的奇偶不同。",
+      "clause": "finite-index-sum",
+      "conclusion": "奇偶拆分和反向合并均保留求和项及其整数值，得到冻稿展示的两项有限求和与 Lean 的单个 Finset.sum 等价。",
+      "definitions": "F 的偶数位置由 i ↦ i/2 给出 I，奇数位置给出 J。反向用 I 的 2i 与 J 的 2j+1 合并成 F。",
+      "dependencies": "使用自然数奇偶分解、有限集上按互不相交的部分拆和，以及 1971 年印本第 24 页的零一系数有限支持定义。",
+      "hypotheses": "I 和 J 各为自然数有限集，分别用于 α 与 β。F 的两个奇偶部分各自有限，重建时两部分因奇偶性互不相交。",
+      "nonvacuity": "例如 I = J = {0} 对应 F = {0,1}，和为 ⌊α⌋ + ⌊β⌋。位置映射可作用于任意有限指数组合。",
+      "quantifiers": "对给定的 γ、允许的参数对及 m ≥ N，存在该 m 的有限位置集 F。表示可随 m 改变，I 和 J 也同样随之确定。",
+      "scope_and_credit": "普通完备性的原始求和约定在此保留。Yu–Chen 的不同值定理可通过为每个选中值选择一个出现位置导出位置和。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若两个位置的值相同，可同时相加。若某位置值为零，选入该位置不会改变整数和或其它位置的可用性。",
+      "clause": "equal-values-at-distinct-positions",
+      "conclusion": "与原文 P(S) 的零一系数相符，任一位置至多用一次，同一整数若有多次出现可按它实际出现的位置选取。",
+      "definitions": "Finset ℕ 去重的对象是交错索引。Finset.sum 对这些索引取值求和，数值相同的两个索引仍各贡献一项。",
+      "dependencies": "1971 年第 24 页以及 1980 年第 53 至 54 页按位置给 P(S) 下定义，后者还明说重值只能按其出现次数使用。",
+      "hypotheses": "参数比值无理并不排除下整后的值相同。两支的所有候选贡献仍由各自的自然数位置决定。",
+      "nonvacuity": "α = √2、β = 1 的首两项都等于 1。仅选择这两个不同的位置能达到和 2，展示了保留重复值的实际含义。",
+      "quantifiers": "对于每个 m 单独存在一个位置集合 F。集合成员资格为零一，每个位置产生一次取值，等值的其他位置具有独立的成员资格。",
+      "scope_and_credit": "固定公开 Lean 的 subseqSums' 采用位置集。Yu–Chen 的不同值结果更强，Geneson 的奇偶障碍在允许全部重复位置时仍成立。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "26501f209017a28c0435af756c5b86dffc7746a40dd85c74be692c597b53cbfe",
+  "repository": "lean4human/L4H-20261213-090943-BCF0-CommonBaseForCompletenessOfTwoFloorSequences",
+  "reviewer_operation": "site-review-CBRGNU77B2D5yD0nrLI-u5RHGIy1gZDoSm2ECAOJesw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "作者印本第 36 页第 12 题先列 [α]、[β]、[2α]、[2β]，再列 [2ⁿα]、[2ⁿβ]，末句将同一底数 2 换为某个严格介于 1 与 2 的 γ。印本第 24 页对 P(S) 按位置使用零一系数，要求有限支持，并将完备定义为覆盖所有充分大的整数。1980 年第 58 页保留这两个分支与底数替换问句，第 53 至 54 页给出相同的完备性约定。两个历史问句均未用形式量词明说 γ 与参数的先后。固定公开 Lean 的 parts.ii 将 ∃ γ∈(1,2) 放在 ∀ α β 之前，选择了对全部允许参数使用同一见证的读法。把固定公开 Lean 的交错函数与整数 atTop 展开，就得到冻稿 Lean 的奇偶函数和整数阈值。双语稿给出的两个有限指数集合与 Finset ℕ 通过偶数位置和奇数位置逐项互换，因此保持重值的出现次数。Kitamura 用一个对全部允许参数适用的见证直接证明肯定命题。Yu–Chen 证明底数 2 的第 i 问，也可借由 γ=√2 时 γ^(2n)=2^n 得到第 ii 问的肯定答案。Geneson 构造的坏底数推翻每个底数均适用的全称命题，与本题的存在见证相容。",
+  "source_digest": "a81b3845f64b41219675d5ffafcd53e207fb45322690b55bdc53d57e8e9ab0fd",
+  "target_id": "proposition"
+}
