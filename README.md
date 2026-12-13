@@ -1,3 +1,23 @@
+# Erdős Problem 354 (ii) — A common base for completeness of two floor sequences
+
+## Original statement
+
+Is there a single real base $\gamma$ with $1<\gamma<2$ such that the interleaving of $\bigl(\lfloor \gamma^n\alpha\rfloor\bigr)_{n\ge 0}$ and $\bigl(\lfloor \gamma^n\beta\rfloor\bigr)_{n\ge 0}$ is complete for every pair of parameters satisfying the assumptions? For each pair, completeness means that every sufficiently large integer $m$ can be written as
+$$
+m=\sum_{i\in I}\lfloor \gamma^i\alpha\rfloor+\sum_{j\in J}\lfloor \gamma^j\beta\rfloor
+$$
+for some finite sets $I,J\subseteq\mathbb{N}$.
+
+## Source or original work
+
+Ronald L. Graham, On Sums of Integers Taken from a Fixed Sequence, Proceedings of the Washington State University Conference on Number Theory (1971), 22–40, p. 36, Problem 12, final sentence.
+
+## Definitions and assumptions
+
+The parameters $\alpha$ and $\beta$ are positive real numbers, and $\alpha/\beta$ is irrational. The exponents range over $\mathbb{N}=\{0,1,2,\ldots\}$. Each sequence position may be used at most once in a sum. Positions with equal values may be used separately. The base is chosen once for all parameter pairs. The threshold may depend on the pair.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
