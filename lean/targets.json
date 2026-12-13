@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-090943-BCF0-CommonBaseForCompletenessOfTwoFloorSequences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b766669a4e90d7eb28635cf255de5affe1f9ed0b3d6bde31324edc1e521dbf30",
+      "source": {
+        "revision": "32a1dc3824a5338b820e6af1da78fdf7e08711e6",
+        "path": "README.md",
+        "sha256": "53b9aa54f56043a34a3fd2809fd556d832a51027f79c0b0d52160ee08d0ce315",
+        "authors": [
+          "Ronald L. Graham"
+        ],
+        "locator": "Graham (1971), Printed p. 36, Problem 12, final sentence on some common base.",
+        "prior_credit": "Graham posed the variable-base question in 1971. Kenta Kitamura gave a Lean proof with the square root of the golden ratio as the common base. The base-two result of Yingzhe Yu and Kani Chen also gives an affirmative answer by using the square root of two and selecting even exponents."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is there a single real base $\\gamma$ with $1<\\gamma<2$ such that the interleaving of $\\bigl(\\lfloor \\gamma^n\\alpha\\rfloor\\bigr)_{n\\ge 0}$ and $\\bigl(\\lfloor \\gamma^n\\beta\\rfloor\\bigr)_{n\\ge 0}$ is complete for every pair of parameters satisfying the assumptions? For each pair, completeness means that every sufficiently large integer $m$ can be written as\n$$\nm=\\sum_{i\\in I}\\lfloor \\gamma^i\\alpha\\rfloor+\\sum_{j\\in J}\\lfloor \\gamma^j\\beta\\rfloor\n$$\nfor some finite sets $I,J\\subseteq\\mathbb{N}$.",
+          "title": "Erdős Problem 354 (ii) — A common base for completeness of two floor sequences",
+          "value": "The target fixes the order of the quantifiers for the common-base question. A witness must work for every admissible parameter pair, with a separate completeness threshold for each pair."
+        },
+        "zh": {
+          "statement": "是否存在一个满足 $1<\\gamma<2$ 的实数底数 $\\gamma$，使得对每一对满足假设的参数，序列 $\\bigl(\\lfloor \\gamma^n\\alpha\\rfloor\\bigr)_{n\\ge 0}$ 和 $\\bigl(\\lfloor \\gamma^n\\beta\\rfloor\\bigr)_{n\\ge 0}$ 交错排列后都完备？对每一对参数，完备性是指每个充分大的整数 $m$ 都能写成\n$$\nm=\\sum_{i\\in I}\\lfloor \\gamma^i\\alpha\\rfloor+\\sum_{j\\in J}\\lfloor \\gamma^j\\beta\\rfloor\n$$\n其中 $I,J\\subseteq\\mathbb{N}$ 是有限集合。",
+          "title": "Erdős 第 354 题第二问（两个取整序列完备的共同底数）",
+          "value": "该命题明确共同底数的量词顺序。一个底数要适用于每一对允许的参数，而各对参数可以有自己的完备性阈值。"
+        }
+      }
+    }
+  }
 }
